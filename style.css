@@ -1,0 +1,76 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial Black', sans-serif;
+}
+
+body {
+    background-color: #1a1a1a; /* Cinza escuro */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+a {
+    text-decoration: none;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    text-transform: uppercase;
+    position: relative;
+    display: block;
+    
+    /* Espaçamentos para a barra (mantenha iguais) */
+    padding-left: 30px; 
+    padding-right: 30px;
+    margin-bottom: 10px;
+
+    /* ESTADO INICIAL: Só contorno */
+    color: transparent;
+    -webkit-text-stroke: 2px #000080; /* Contorno Navy */
+    
+    /* CONFIGURAÇÃO DO PREENCHIMENTO (CIANO) */
+    background-image: linear-gradient(#00d4ff, #00d4ff);
+    background-repeat: no-repeat;
+    background-size: 0% 100%; /* Começa em zero */
+    background-position: left;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    transition: background-size 0.5s ease-in-out, -webkit-text-stroke 0.5s;
+}
+
+/* A BARRINHA AZUL CLARO */
+a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 10px;
+    background-color: #00d4ff;
+    border-radius: 2px;
+    transition: all 0.5s ease-in-out;
+}
+
+/* EFEITO HOVER */
+a:hover {
+    background-size: 100% 100%; /* Preenche o texto */
+    -webkit-text-stroke: 2px #00d4ff; /* Muda o contorno para ciano para não bugar o preenchimento */
+}
+
+a:hover::before {
+    /* Move a barra para a direita, descontando a largura dela mesma */
+    left: calc(100% - 10px); 
+}
